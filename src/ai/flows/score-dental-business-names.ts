@@ -1,51 +1,51 @@
 'use server';
 
 /**
- * @fileOverview Scores dental business names based on pronounceability and suitability.
+ * @fileOverview Scores medical practice names based on pronounceability and suitability.
  *
- * - scoreDentalBusinessName - A function that scores a dental business name.
- * - ScoreDentalBusinessNameInput - The input type for the scoreDentalBusinessName function.
- * - ScoreDentalBusinessNameOutput - The return type for the scoreDentalBusinessName function.
+ * - scoreMedicalPracticeName - A function that scores a medical practice name.
+ * - ScoreMedicalPracticeNameInput - The input type for the scoreMedicalPracticeName function.
+ * - ScoreMedicalPracticeNameOutput - The return type for the scoreMedicalPracticeName function.
  */
 
 import {ai} from '@/ai/genkit';
 import { googleAI } from '@genkit-ai/googleai';
 import {z} from 'genkit';
 
-const ScoreDentalBusinessNameInputSchema = z.object({
-  name: z.string().describe('The dental business name to score.'),
-  practiceType: z.string().describe('The type of dental practice.'),
-  location: z.string().describe('The location of the dental practice.'),
-  targetAudience: z.array(z.string()).describe('The target audience of the dental practice.'),
-  brandPersonality: z.array(z.string()).describe('The brand personality of the dental practice.'),
+const ScoreMedicalPracticeNameInputSchema = z.object({
+  name: z.string().describe('The medical practice name to score.'),
+  practiceType: z.string().describe('The type of medical practice.'),
+  location: z.string().describe('The location of the medical practice.'),
+  targetAudience: z.array(z.string()).describe('The target audience of the medical practice.'),
+  brandPersonality: z.array(z.string()).describe('The brand personality of the medical practice.'),
   mustIncludeWords: z.string().optional().describe('Words that must be included in the name.'),
   wordsToAvoid: z.string().optional().describe('Words to avoid in the name.'),
 });
-export type ScoreDentalBusinessNameInput = z.infer<typeof ScoreDentalBusinessNameInputSchema>;
+export type ScoreMedicalPracticeNameInput = z.infer<typeof ScoreMedicalPracticeNameInputSchema>;
 
-const ScoreDentalBusinessNameOutputSchema = z.object({
+const ScoreMedicalPracticeNameOutputSchema = z.object({
   pronounceabilityScore: z.number().describe('A score from 0-10 indicating how easy the name is to pronounce.'),
-  suitabilityScore: z.number().describe('A score from 0-100 indicating how suitable the name is for a dental business.'),
+  suitabilityScore: z.number().describe('A score from 0-100 indicating how suitable the name is for a medical business.'),
   rationale: z.string().describe('A rationale for the given scores.'),
 });
-export type ScoreDentalBusinessNameOutput = z.infer<typeof ScoreDentalBusinessNameOutputSchema>;
+export type ScoreMedicalPracticeNameOutput = z.infer<typeof ScoreMedicalPracticeNameOutputSchema>;
 
 export async function scoreDentalBusinessName(
-  input: ScoreDentalBusinessNameInput
-): Promise<ScoreDentalBusinessNameOutput> {
-  return scoreDentalBusinessNameFlow(input);
+  input: ScoreMedicalPracticeNameInput
+): Promise<ScoreMedicalPracticeNameOutput> {
+  return scoreMedicalPracticeNameFlow(input);
 }
 
 const prompt = ai.definePrompt({
-  name: 'scoreDentalBusinessNamePrompt',
-  input: {schema: ScoreDentalBusinessNameInputSchema},
-  output: {schema: ScoreDentalBusinessNameOutputSchema},
+  name: 'scoreMedicalPracticeNamePrompt',
+  input: {schema: ScoreMedicalPracticeNameInputSchema},
+  output: {schema: ScoreMedicalPracticeNameOutputSchema},
   model: googleAI.model('gemini-1.5-flash-latest'),
-  prompt: `You are an expert in branding and naming for dental businesses.
+  prompt: `You are an expert in branding and naming for medical businesses.
 
-You will receive a dental business name, and you will score it based on its pronounceability and suitability for a dental business.
+You will receive a medical practice name, and you will score it based on its pronounceability and suitability for a medical business.
 
-Consider the following information about the dental business when scoring the name:
+Consider the following information about the medical practice when scoring the name:
 
 Practice Type: {{practiceType}}
 Location: {{location}}
@@ -61,11 +61,11 @@ Provide a rationale for the scores you have given.
 Name: {{name}}`,
 });
 
-const scoreDentalBusinessNameFlow = ai.defineFlow(
+const scoreMedicalPracticeNameFlow = ai.defineFlow(
   {
-    name: 'scoreDentalBusinessNameFlow',
-    inputSchema: ScoreDentalBusinessNameInputSchema,
-    outputSchema: ScoreDentalBusinessNameOutputSchema,
+    name: 'scoreMedicalPracticeNameFlow',
+    inputSchema: ScoreMedicalPracticeNameInputSchema,
+    outputSchema: ScoreMedicalPracticeNameOutputSchema,
   },
   async input => {
     const {output} = await prompt(input);

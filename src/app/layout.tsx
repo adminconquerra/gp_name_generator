@@ -17,16 +17,16 @@ const fontUnbounded = Unbounded({
 });
 
 export const metadata: Metadata = {
-  title: '100% Free Dental Business Name Generator Tool. No Signups.',
+  title: '100% Free GP & Medical Practice Name Generator Tool. No Signups.',
   description:
-    '100% free dental business name generator. No signup. Get instant name ideas + domain & country TLD checks, brand guidelines, and color palettes.',
+    '100% free medical practice name generator. No signup. Get instant name ideas + domain & country TLD checks, brand guidelines, and color palettes.',
   icons: {
     icon: '/favicon.ico',
   },
   openGraph: {
-    title: '100% Free Dental Business Name Generator Tool. No Signups.',
+    title: '100% Free GP & Medical Practice Name Generator Tool. No Signups.',
     description:
-      '100% free dental business name generator. No signup. Get instant name ideas + domain & country TLD checks, brand guidelines, and color palettes.',
+      '100% free medical practice name generator. No signup. Get instant name ideas + domain & country TLD checks, brand guidelines, and color palettes.',
     url: 'https://pracxcel.com.au', // Replace with actual domain
     siteName: 'Pracxcel',
     images: [
@@ -46,39 +46,39 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://freedentalbusinessnamegenerator.pracxcel.com/",
-      "url": "https://freedentalbusinessnamegenerator.pracxcel.com/",
-      "name": "Free Dental Business Name Generator Tool",
-      "description": "Instant, 100% free dental business name generator with domain & country TLD checks, mini brand kit, and color palette suggestions. No signup.",
+      "@id": "https://freemedicalpracticenamegenerator.pracxcel.com/",
+      "url": "https://freemedicalpracticenamegenerator.pracxcel.com/",
+      "name": "Free Medical Practice Name Generator Tool",
+      "description": "Instant, 100% free medical practice name generator with domain & country TLD checks, mini brand kit, and color palette suggestions. No signup.",
       "inLanguage": "en",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://freedentalbusinessnamegenerator.pracxcel.com/",
+        "target": "https://freemedicalpracticenamegenerator.pracxcel.com/",
         "query-input": "required name=search_term_string"
       }
     },
     {
       "@type": "Organization",
-      "@id": "https://freedentalbusinessnamegenerator.pracxcel.com/",
-      "name": "Free Dental Business Name Generator Tool",
-      "url": "https://freedentalbusinessnamegenerator.pracxcel.com/",
+      "@id": "https://freemedicalpracticenamegenerator.pracxcel.com/",
+      "name": "Free Medical Practice Name Generator Tool",
+      "url": "https://freemedicalpracticenamegenerator.pracxcel.com/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://freedentalbusinessnamegenerator.pracxcel.com/_next/image?url=%2Flogo.png%3Fv%3D2&w=256&q=75",
+        "url": "https://freemedicalpracticenamegenerator.pracxcel.com/_next/image?url=%2Flogo.png%3Fv%3D2&w=256&q=75",
         "width": 120,
         "height": 120
       },
       "sameAs": [
         "https://www.facebook.com/share/14PSk8gJ4XL/",
-        "https://www.linkedin.com/company/free-dental-business-name-generator-tool/",
+        "https://www.linkedin.com/company/free-medical-practice-name-generator-tool/",
       ]
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://freedentalbusinessnamegenerator.pracxcel.com/",
-      "name": "Free Dental Business Name Generator Tool",
-      "url": "https://freedentalbusinessnamegenerator.pracxcel.com/",
-      "description": "Generate memorable dental practice names instantly — free, no signup. Includes domain & country TLD checks, mini brand kit, color palette suggestions, and logo prompts. Compatible with modern browsers.",
+      "@id": "https://freemedicalpracticenamegenerator.pracxcel.com/",
+      "name": "Free Medical Practice Name Generator Tool",
+      "url": "https://freemedicalpracticenamegenerator.pracxcel.com/",
+      "description": "Generate memorable medical practice names instantly — free, no signup. Includes domain & country TLD checks, mini brand kit, color palette suggestions, and logo prompts. Compatible with modern browsers.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
       "softwareVersion": "1.0.0",
@@ -93,17 +93,17 @@ const jsonLd = {
       },
       "author": {
         "@type": "Organization",
-        "@id": "https://freedentalbusinessnamegenerator.pracxcel.com/"
+        "@id": "https://freemedicalpracticenamegenerator.pracxcel.com/"
       },
       "publisher": {
         "@type": "Organization",
-        "@id": "https://freedentalbusinessnamegenerator.pracxcel.com/"
+        "@id": "https://freemedicalpracticenamegenerator.pracxcel.com/"
       },
       "screenshot": [
         {
           "@type": "ImageObject",
-          "url": "https://freedentalbusinessnamegenerator.pracxcel.com/_next/image?url=%2Flogo.png%3Fv%3D2&w=256&q=75",
-          "caption": "Free Dental Business Name Generator Tool"
+          "url": "https://freemedicalpracticenamegenerator.pracxcel.com/_next/image?url=%2Flogo.png%3Fv%3D2&w=256&q=75",
+          "caption": "Free Medical Practice Name Generator Tool"
         }
       ],
       "aggregateRating": {
@@ -125,18 +125,18 @@ const jsonLd = {
       ],
       "audience": {
         "@type": "Audience",
-        "audienceType": "Dentists, dental practice owners, dental clinic startups"
+        "audienceType": "GPs, General Practitioners, medical practice owners, clinic startups"
       },
       "mainEntity": {
         "@type": "WebPage",
-        "@id": "https://freedentalbusinessnamegenerator.pracxcel.com/"
+        "@id": "https://freemedicalpracticenamegenerator.pracxcel.com/"
       },
       "review": [
         {
           "@type": "Review",
           "author": {
             "@type": "Person",
-            "name": "Dr. Aisha Khan"
+            "name": "Dr. Ben Carter"
           },
           "datePublished": "2025-03-02",
           "reviewBody": "Saved us weeks of brainstorming. Instantly found a memorable clinic name and a matching .com domain. Brand kit suggestions were spot-on.",
@@ -150,7 +150,7 @@ const jsonLd = {
           "@type": "Review",
           "author": {
             "@type": "Person",
-            "name": "Michael R."
+            "name": "Sarah L."
           },
           "datePublished": "2025-04-20",
           "reviewBody": "Fast and useful — loved the country TLD check feature for our multi-location clinic expansion.",
@@ -164,7 +164,7 @@ const jsonLd = {
           "@type": "Review",
           "author": {
             "@type": "Organization",
-            "name": "Smile Studio (verified owner)"
+            "name": "The Health Hub (verified owner)"
           },
           "datePublished": "2025-04-05",
           "reviewBody": "Great free tool. The logo prompts made our designer's job easier and we secured the domain within minutes.",

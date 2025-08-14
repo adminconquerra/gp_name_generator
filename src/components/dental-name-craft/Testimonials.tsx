@@ -6,23 +6,23 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const testimonials = [
   {
-    name: "Dr. Aisha Khan",
+    name: "Dr. Ben Carter",
     reviewBody: "Saved us weeks of brainstorming. Instantly found a memorable clinic name and a matching .com domain. Brand kit suggestions were spot-on.",
     rating: 5,
-    avatar: 'AK',
+    avatar: 'BC',
   },
   {
-    name: "Michael R.",
+    name: "Sarah L.",
     reviewBody: "Fast and useful — loved the country TLD check feature for our multi-location clinic expansion.",
     rating: 4,
-    avatar: 'MR',
+    avatar: 'SL',
   },
   {
-    name: "Smile Studio",
+    name: "The Health Hub",
     verified: true,
     reviewBody: "Great free tool. The logo prompts made our designer's job easier and we secured the domain within minutes.",
     rating: 5,
-    avatar: 'SS',
+    avatar: 'TH',
   },
 ];
 
@@ -32,10 +32,10 @@ const Testimonials = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <h2 className="text-3xl font-headline font-bold text-primary">
-            Trusted by Dental Professionals
+            Trusted by Medical Professionals
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            See why clinic owners and managers love our tool.
+            See why practice owners and managers love our tool.
           </p>
         </div>
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

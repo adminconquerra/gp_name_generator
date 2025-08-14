@@ -23,9 +23,9 @@ const Footer = () => {
           </p>
         </div>
         <div className="text-center md:text-left">
-          <h3 className="font-headline text-lg font-semibold text-primary mb-2">100% Free Dental Business Name Generator Tool</h3>
+          <h3 className="font-headline text-lg font-semibold text-primary mb-2">100% Free Medical Practice Name Generator Tool</h3>
           <p className="text-sm text-muted-foreground">
-          The most advanced AI-powered naming tool designed for dentists. Instantly generate memorable, practice-specific clinic names, verify global domain and country-specific TLD availability, and download a free mini brand kit with color palettes and naming rationale. Ideal for general dentistry, family clinics, cosmetic dentists, pediatric dentistry, orthodontics, endodontics, periodontics, implant & oral surgery clinics, prosthodontics, sedation dentistry, emergency dental centres and multi-location practices. No signup required.
+          The most advanced AI-powered naming tool designed for General Practitioners. Instantly generate memorable, practice-specific clinic names, verify global domain and country-specific TLD availability, and download a free mini brand kit with color palettes and naming rationale. Ideal for general practices, family clinics, specialized medical centers, and multi-location practices. No signup required.
           </p>
         </div>
       </div>

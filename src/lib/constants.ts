@@ -1,10 +1,10 @@
 export const PRACTICE_TYPES = [
-  'General',
-  'Pediatric',
-  'Cosmetic',
-  'Implant',
-  'Orthodontic',
-  'Endodontic',
+  'General Practice',
+  'Family Medicine',
+  'Internal Medicine',
+  'Pediatrics',
+  'Cardiology',
+  'Dermatology',
   'Other',
 ];
 
@@ -14,19 +14,19 @@ export const TARGET_AUDIENCES = [
   { id: 'adults', label: 'Adults' },
   { id: 'seniors', label: 'Seniors' },
   { id: 'professionals', label: 'Professionals' },
-  { id: 'high-end', label: 'High-End Clients' },
+  { id: 'all', label: 'General Public' },
 ];
 
 export const BRAND_PERSONALITIES = [
-  { id: 'friendly', label: 'Friendly' },
+  { id: 'caring', label: 'Caring' },
   { id: 'professional', label: 'Professional' },
-  { id: 'luxury', label: 'Luxury' },
+  { id: 'holistic', label: 'Holistic' },
   { id: 'modern-tech', label: 'Modern/Tech' },
-  { id: 'warm', label: 'Warm' },
-  { id: 'playful', label: 'Playful' },
+  { id: 'community', label: 'Community-Focused' },
+  { id: 'premium', label: 'Premium' },
 ];
 
-export const DOMAIN_EXTENSIONS = ['.com', '.clinic', '.dentist'];
+export const DOMAIN_EXTENSIONS = ['.com', '.clinic', '.health'];
 
 export const COUNTRIES = [
     { value: 'afghanistan', label: 'Afghanistan', tld: '.af' },

@@ -1,22 +1,22 @@
 'use server';
 /**
- * @fileOverview This file defines a Genkit flow for generating dental business name ideas.
+ * @fileOverview This file defines a Genkit flow for generating medical practice name ideas.
  *
  * The flow takes various inputs such as practice type, location, target audience, brand personality, and keywords,
  * and uses an LLM to generate multiple name ideas. For each name, it also generates a rationale, scores,
  * a unique brand kit (colors and fonts), and SEO metadata.
  *
- * @exports generateDentalBusinessNames - The main function to trigger the flow.
- * @exports GenerateDentalBusinessNamesInput - The input type for the flow.
- * @exports GenerateDentalBusinessNamesOutput - The output type for the flow.
+ * @exports generateMedicalBusinessNames - The main function to trigger the flow.
+ * @exports GenerateMedicalBusinessNamesInput - The input type for the flow.
+ * @exports GenerateMedicalBusinessNamesOutput - The output type for the flow.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import { googleAI } from '@genkit-ai/googleai';
 
-const GenerateDentalBusinessNamesInputSchema = z.object({
-  practiceType: z.string().describe('Type of dental practice (e.g., General, Pediatric).'),
+const GenerateMedicalBusinessNamesInputSchema = z.object({
+  practiceType: z.string().describe('Type of medical practice (e.g., General Practice, Family Medicine).'),
   location: z.string().describe('City or suburb (e.g., Austin).'),
   country: z.string().describe('Country of the practice (e.g., Australia).'),
   targetAudience: z.array(z.string()).describe('Target audience (e.g., Families, Kids).'),
@@ -27,7 +27,7 @@ const GenerateDentalBusinessNamesInputSchema = z.object({
   includeOwnerName: z.boolean().optional().describe('Whether to include the owner name.'),
   ownerName: z.string().optional().describe('The name of the owner.'),
 });
-export type GenerateDentalBusinessNamesInput = z.infer<typeof GenerateDentalBusinessNamesInputSchema>;
+export type GenerateMedicalBusinessNamesInput = z.infer<typeof GenerateMedicalBusinessNamesInputSchema>;
 
 const ColorPaletteSchema = z.object({
   primary: z.string().describe('Primary color hex code (e.g., #3870A4).'),
@@ -47,8 +47,8 @@ const SeoMetadataSchema = z.object({
   description: z.string().describe('SEO meta description for the business.'),
 });
 
-const DentalBusinessNameSchema = z.object({
-  name: z.string().describe('Generated dental business name.'),
+const MedicalBusinessNameSchema = z.object({
+  name: z.string().describe('Generated medical practice name.'),
   rationale: z.string().describe('Rationale for the generated name.'),
   pronounceabilityScore: z.number().describe('Pronounceability score (0-10).'),
   totalNameScore: z.number().describe('Total name score (0-100).'),
@@ -56,19 +56,19 @@ const DentalBusinessNameSchema = z.object({
   seo: SeoMetadataSchema.describe('Unique SEO metadata for this name.'),
 });
 
-const GenerateDentalBusinessNamesOutputSchema = z.array(DentalBusinessNameSchema);
-export type GenerateDentalBusinessNamesOutput = z.infer<typeof GenerateDentalBusinessNamesOutputSchema>;
+const GenerateMedicalBusinessNamesOutputSchema = z.array(MedicalBusinessNameSchema);
+export type GenerateMedicalBusinessNamesOutput = z.infer<typeof GenerateMedicalBusinessNamesOutputSchema>;
 
-export async function generateDentalBusinessNames(input: GenerateDentalBusinessNamesInput): Promise<GenerateDentalBusinessNamesOutput> {
-  return generateDentalBusinessNamesFlow(input);
+export async function generateDentalBusinessNames(input: GenerateMedicalBusinessNamesInput): Promise<GenerateMedicalBusinessNamesOutput> {
+  return generateMedicalBusinessNamesFlow(input);
 }
 
 const generateNamesPrompt = ai.definePrompt({
   name: 'generateNamesPrompt',
-  input: {schema: GenerateDentalBusinessNamesInputSchema},
-  output: {schema: GenerateDentalBusinessNamesOutputSchema},
+  input: {schema: GenerateMedicalBusinessNamesInputSchema},
+  output: {schema: GenerateMedicalBusinessNamesOutputSchema},
   model: googleAI.model('gemini-1.5-flash-latest'),
-  prompt: `You are an expert at generating dental business names. Generate at least 12 name ideas based on the following criteria.
+  prompt: `You are an expert at generating medical practice names. Generate at least 12 name ideas based on the following criteria.
 
 Practice Type: {{{practiceType}}}
 Location: {{{location}}}
@@ -107,11 +107,11 @@ Important: While the location is provided for context, do not include it in ever
   },
 });
 
-const generateDentalBusinessNamesFlow = ai.defineFlow(
+const generateMedicalBusinessNamesFlow = ai.defineFlow(
   {
-    name: 'generateDentalBusinessNamesFlow',
-    inputSchema: GenerateDentalBusinessNamesInputSchema,
-    outputSchema: GenerateDentalBusinessNamesOutputSchema,
+    name: 'generateMedicalBusinessNamesFlow',
+    inputSchema: GenerateMedicalBusinessNamesInputSchema,
+    outputSchema: GenerateMedicalBusinessNamesOutputSchema,
   },
   async (input) => {
     const { output } = await generateNamesPrompt(input);

@@ -54,7 +54,7 @@ const GeneratorForm = ({ onSubmit, isLoading }: GeneratorFormProps) => {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      practiceType: 'General',
+      practiceType: 'General Practice',
       location: '',
       country: '',
       targetAudience: [],
@@ -72,7 +72,7 @@ const GeneratorForm = ({ onSubmit, isLoading }: GeneratorFormProps) => {
       <CardHeader>
         <CardTitle className="font-headline text-2xl text-primary flex items-center gap-2">
           <Wand2 />
-          Create Your Dental Brand
+          Create Your Medical Brand
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -215,7 +215,7 @@ const GeneratorForm = ({ onSubmit, isLoading }: GeneratorFormProps) => {
                   <FormItem>
                     <FormLabel>Must-Include Words</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g., Smile, Bright" {...field} />
+                      <Input placeholder="e.g., Health, Wellness" {...field} />
                     </FormControl>
                     <FormDescription>Comma-separated words.</FormDescription>
                     <FormMessage />
@@ -229,7 +229,7 @@ const GeneratorForm = ({ onSubmit, isLoading }: GeneratorFormProps) => {
                   <FormItem>
                     <FormLabel>Words to Avoid</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g., Pain, Cheap" {...field} />
+                      <Input placeholder="e.g., Illness, Cheap" {...field} />
                     </FormControl>
                     <FormDescription>Comma-separated words.</FormDescription>
                     <FormMessage />
@@ -266,7 +266,7 @@ const GeneratorForm = ({ onSubmit, isLoading }: GeneratorFormProps) => {
                     <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                       <div className="space-y-0.5">
                         <FormLabel>Include Owner Name?</FormLabel>
-                        <FormDescription>e.g., "Dr. Steve Dental"</FormDescription>
+                        <FormDescription>e.g., "Dr. Smith Medical"</FormDescription>
                       </div>
                       <FormControl>
                         <Switch checked={field.value} onCheckedChange={field.onChange} />
@@ -282,7 +282,7 @@ const GeneratorForm = ({ onSubmit, isLoading }: GeneratorFormProps) => {
                       <FormItem>
                         <FormLabel>Owner Name</FormLabel>
                         <FormControl>
-                          <Input placeholder="e.g., Dr. Steve" {...field} />
+                          <Input placeholder="e.g., Dr. Smith" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -296,7 +296,7 @@ const GeneratorForm = ({ onSubmit, isLoading }: GeneratorFormProps) => {
                   {isLoading ? (
                     <>
                       <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                      Brushing up some names...
+                      Crafting some names...
                     </>
                   ) : (
                     <>

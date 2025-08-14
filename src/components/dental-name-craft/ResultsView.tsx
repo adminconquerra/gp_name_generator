@@ -115,7 +115,7 @@ const ResultsView = ({ names, isLoading, isGeneratingMore, onSelectName, formInp
         <p className="text-muted-foreground mt-2 text-lg">Your future brand starts here. Some ideas to get you started:</p>
         <div className="mt-6 text-xl text-foreground font-semibold">
           <TypewriterEffect
-            texts={['Bright Smile Dental', 'Ortho Austin', 'Pearl Pediatric Dentistry']}
+            texts={['Evergreen Health', 'Apex Medical', 'Serenity Wellness Clinic']}
           />
         </div>
       </div>
