@@ -57,11 +57,16 @@ const NameDetailsModal = ({
 
   const allDomainExtensions = getDomainExtensions();
 
-  const affiliateId = process.env.NAMECHEAP_AFFILIATE_ID;
+  const affiliateLink = process.env.CRAZYDOMAINS_AFFILIATE_LINK;
 
   const getAffiliateLink = (domain: string) => {
-    if (!affiliateId) return `https://www.namecheap.com/domains/registration/results/?domain=${domain}`;
-    return `https://www.namecheap.com/domains/registration/results/?domain=${domain}&affId=${affiliateId}`;
+    if (!affiliateLink) {
+        // Fallback to a non-affiliate link if the env var is not set
+        return `https://www.crazydomains.com.au/domain-names/search/?domain=${domain}`;
+    }
+    const crazydomainsUrl = `https://www.crazydomains.com.au/domain-names/search/?domain=${domain}`;
+    // Correctly append the deep link to the Impact tracking URL
+    return `${affiliateLink}?u=${encodeURIComponent(crazydomainsUrl)}`;
   }
 
   return (

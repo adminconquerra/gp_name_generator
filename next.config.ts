@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
     ],
   },
   env: {
-    NAMECHEAP_AFFILIATE_ID: process.env.NAMECHEAP_AFFILIATE_ID,
+    CRAZYDOMAINS_AFFILIATE_LINK: process.env.CRAZYDOMAINS_AFFILIATE_LINK,
   }
 };
 
